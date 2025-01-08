@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-yarn_cache_dir=$(yarn cache dir)
-mv -T $yarn_cache_dir "$yarn_cache_dir-ci-old"
-mkdir -p ./cache/yarn
-mv -T ./cache/yarn $yarn_cache_dir
+# yarn_cache_dir=$(yarn cache dir)
+# mv -T $yarn_cache_dir "$yarn_cache_dir-ci-old"
+# mkdir -p ./cache/yarn
+# mv -T ./cache/yarn $yarn_cache_dir
 yarn config set registry https://registry.npmmirror.com/
 yarn install --prefer-offline
 yarn build
