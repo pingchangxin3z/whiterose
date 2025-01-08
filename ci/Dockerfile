@@ -1,4 +1,3 @@
-FROM nginx
-MAINTAINER Gresstant <gresstant@outlook.com>
+FROM registry.lab.since88.cn/dandelion/backend/once/nginx:latest
 VOLUME /tmp
 ADD dist /usr/share/nginx/html
