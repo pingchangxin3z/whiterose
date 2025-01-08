@@ -17,8 +17,7 @@ build:
   only:
     - master
   tags:
-    - executor:docker
-    - intention:compilation
+    - executor:lab-docker
   image:
     name: node:18
 #    pull_policy: if-not-present
@@ -37,9 +36,7 @@ deploy-dev01:
   only:
     - master
   tags:
-    - executor:shell
-    - intention:deployment
-    - instance:cf
+    - executor:lab-docker
   script:
     - chmod +x ./ci/deploy_dev01.sh
     - . ci/deploy_dev01.sh
