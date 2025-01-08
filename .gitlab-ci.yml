@@ -3,6 +3,7 @@ stages:
   - deploy
 
 variables:
+  # Trigger new deployment with current domain configuration
   IMAGE_REPO_PREFIX:        whiterose  # $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG
   IMAGE_VER:                $CI_COMMIT_SHORT_SHA
   CONTAINER_NAME_PREFIX:    $IMAGE_REPO_PREFIX
