@@ -11,6 +11,7 @@ variables:
   #  EXPOSE_REWRITE_REGEX:     ^/api/(.*)
   #  EXPOSE_REWRITE_REPLACE:   /$$1
   EXPOSE_HTTPS_ENABLED:     'true'
+  GIT_DEPTH: 0  # 禁用浅克隆
 
 build:
   stage: build
