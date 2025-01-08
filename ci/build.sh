@@ -12,5 +12,5 @@ cd build
 tar zcvf ./../frontend.tar.gz .
 cd ..
 
-mv -T $yarn_cache_dir ./cache/yarn
-mv -T "$yarn_cache_dir-ci-old" $yarn_cache_dir
+# mv -T $yarn_cache_dir ./cache/yarn
+# mv -T "$yarn_cache_dir-ci-old" $yarn_cache_dir
