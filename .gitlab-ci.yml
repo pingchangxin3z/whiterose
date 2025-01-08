@@ -6,7 +6,7 @@ variables:
   IMAGE_REPO_PREFIX:        whiterose  # $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG
   IMAGE_VER:                $CI_COMMIT_SHORT_SHA
   CONTAINER_NAME_PREFIX:    $IMAGE_REPO_PREFIX
-  EXPOSE_RULE:              Host(`whiterose.cf.since88.cn`)
+  EXPOSE_RULE:              Host(`whiterose.ones.since88.cn`)
   EXPOSE_REWRITE_ENABLED:   'false'
   #  EXPOSE_REWRITE_REGEX:     ^/api/(.*)
   #  EXPOSE_REWRITE_REPLACE:   /$$1
