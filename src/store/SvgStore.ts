@@ -1,6 +1,7 @@
 import { message, } from "antd"
 import { action, get, makeAutoObservable, observable } from "mobx"
 import { createContext, useId } from "react"
+import { getValidUserId } from "../utils/mesHandle"
 import { SvgInput, SvgOutput } from "../contant/svg"
 import type { GraphMask } from "../contant/svg"
 import type { PathInput, RectInput, ArrowInput, TextInput, CircleInput, DiamondInput, EllipseInput, TriangleInput, PolylineInput, RoundedRectInput, TextPathInput, LineInput, ImageInput } from "../contant/svgInput";
@@ -50,7 +51,7 @@ class SvgStore {
   @observable strokeWidth = 3
   @observable imgSrc = []
   @observable svgType = '' // 当前用户操作类别
-  @observable currentUid = localStorage.getItem('userId')
+  @observable currentUid = getValidUserId()
   @observable graphMask: GraphMask = { width: 0, height: 0, x: -100, y: -100 }
   @observable changeStart = [0, 0]
   @observable action: number = 0 // 当前动作: 旋转、平移、缩放
@@ -224,6 +225,10 @@ class SvgStore {
   }
   @action.bound
   addPath(path: PathInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addPath operation');
+      return;
+    }
     if (path.key) {
       this.key.set(userId, path.key)
       this.getPath.set(path.key, pathToSvg(path))
@@ -231,11 +236,13 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getPath.set(key, pathToSvg(path))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addPath,
         data: {...path, key},
-        fromId: localStorage.getItem('userId')
+        fromId: validUserId
       }))
     }
   }
@@ -258,6 +265,10 @@ class SvgStore {
   }
   @action.bound
   addRect(rect: RectInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addRect operation');
+      return;
+    }
     if (rect.key) {
       this.key.set(userId, rect.key) // key和userId关联
       this.getRect.set(rect.key, rectToSvg(rect)) // key和图形关联
@@ -265,14 +276,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key) // key和userId关联
       this.getRect.set(key, rectToSvg(rect)) // key和图形关联
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addRect,
         data: {...rect, key},
-        fromId: localStorage.getItem('userId')
+        fromId: validUserId
       }))
     }
-
   }
   @action.bound
   drawRect(xy, userId, sendMessage?: any) {
@@ -337,6 +349,10 @@ class SvgStore {
   }
   @action.bound
   addArrow(arrow: ArrowInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addArrow operation');
+      return;
+    }
     if (arrow.key) {
       this.key.set(userId, arrow.key)
       this.getArrow.set(arrow.key, arrowToSvg(arrow))
@@ -344,14 +360,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getArrow.set(key, arrowToSvg(arrow))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addArrow,
         data: {...arrow, key},
-        fromId: localStorage.getItem('userId')
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawArrow(xy, userId, sendMessage?: any) {
@@ -372,6 +389,10 @@ class SvgStore {
   }
   @action.bound
   addText(text: TextInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addText operation');
+      return;
+    }
     if (text.key) { 
       this.key.set(userId, text.key)
       this.getText.set(text.key, textToSvg(text))
@@ -379,14 +400,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getText.set(key, textToSvg(text))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addText,
         data: {...text, key},
-        fromId: localStorage.getItem('userId')
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawText(xy, userId, sendMessage?: any) {
@@ -417,6 +439,10 @@ class SvgStore {
   }
   @action.bound
   addCircle(circle: CircleInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addCircle operation');
+      return;
+    }
     if (circle.key) {
       this.key.set(userId, circle.key)
       this.getCircle.set(circle.key, circleToSvg(circle))
@@ -424,11 +450,13 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getCircle.set(key, circleToSvg(circle))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addCircle,
         data: {...circle, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
   }
@@ -451,6 +479,10 @@ class SvgStore {
   }
   @action.bound
   addDiamond(diamond: DiamondInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addDiamond operation');
+      return;
+    }
     if (diamond.key) {
       this.key.set(userId, diamond.key)
       this.getDiamond.set(diamond.key, diamondToSvg(diamond))
@@ -458,11 +490,13 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getDiamond.set(key, diamondToSvg(diamond))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addDiamond,
         data: {...diamond, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
   }
@@ -485,6 +519,10 @@ class SvgStore {
   }
   @action.bound
   addEllipse(ellipse: EllipseInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addEllipse operation');
+      return;
+    }
     if (ellipse.key) {
       this.key.set(userId, ellipse.key)
       this.getEllipse.set(ellipse.key, ellipseToSvg(ellipse))
@@ -492,11 +530,13 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getEllipse.set(key, ellipseToSvg(ellipse))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addEllipse,
         data: {...ellipse, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
   }
@@ -519,6 +559,10 @@ class SvgStore {
   }
   @action.bound
   addTriangle(triangle: TriangleInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addTriangle operation');
+      return;
+    }
     if (triangle.key) {
       this.key.set(userId, triangle.key)
       this.getTriangle.set(triangle.key, triangleToSvg(triangle))
@@ -526,14 +570,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getTriangle.set(key, triangleToSvg(triangle))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addTriangle,
         data: {...triangle, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawTriangle(xy, userId, sendMessage?: any) {
@@ -554,6 +599,10 @@ class SvgStore {
   }
   @action.bound
   addPolyline(polyline: PolylineInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addPolyline operation');
+      return;
+    }
     if (polyline.key) {
       this.key.set(userId, polyline.key)
       this.getPolyline.set(polyline.key, polylineToSvg(polyline))
@@ -561,14 +610,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getPolyline.set(key, polylineToSvg(polyline))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addPolyline,
         data: {...polyline, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawPolyline(xy, userId, sendMessage?: any) {
@@ -589,6 +639,10 @@ class SvgStore {
   }
   @action.bound
   addRoundedRect(roundedRect: RoundedRectInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addRoundedRect operation');
+      return;
+    }
     if (roundedRect.key) {
       this.key.set(userId, roundedRect.key)
       this.getRoundedRect.set(roundedRect.key, roundedRectToSvg(roundedRect))
@@ -596,14 +650,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getRoundedRect.set(key, roundedRectToSvg(roundedRect))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addRoundedRect,
         data: {...roundedRect, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawRoundedRect(xy, userId, sendMessage?: any) {
@@ -638,6 +693,10 @@ class SvgStore {
   }
   @action.bound
   addLine(line: LineInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addLine operation');
+      return;
+    }
     if (line.key) {
       this.key.set(userId, line.key)
       this.getLine.set(line.key, lineToSvg(line))
@@ -645,14 +704,15 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getLine.set(key, lineToSvg(line))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addLine,
         data: {...line, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
-    
   }
   @action.bound
   drawLine(xy, userId, sendMessage?: any) {
@@ -673,6 +733,10 @@ class SvgStore {
   }
   @action.bound
   addImage(image: ImageInput, userId, sendMessage?: any) {
+    if (!userId) {
+      console.warn('User ID is required for addImage operation');
+      return;
+    }
     if (image.key) {
       this.key.set(userId, image.key)
       this.getImage.set(image.key, imageToSvg(image))
@@ -680,11 +744,13 @@ class SvgStore {
       const key = Math.floor(Math.random() * 1000000).toString()
       this.key.set(userId, key)
       this.getImage.set(key, imageToSvg(image))
+      const validUserId = getValidUserId();
+      if (!validUserId) return;
       sendMessage(mesHandle(MesMap.common,
       {
         type: OpMap.addImage,
         data: {...image, key},
-        fromId: userId
+        fromId: validUserId
       }))
     }
   }

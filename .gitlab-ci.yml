@@ -15,8 +15,12 @@ variables:
 
 build:
   stage: build
-  only:
-    - master
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+      when: always
+    - if: $CI_COMMIT_BRANCH == "master"
+      when: always
+    - when: never
   tags:
     - executor:lab-docker
   image:
@@ -34,8 +38,12 @@ build:
 
 deploy-dev01:
   stage: deploy
-  only:
-    - master
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+      when: always
+    - if: $CI_COMMIT_BRANCH == "master"
+      when: always
+    - when: never
   tags:
     - executor:lab-docker
   script:

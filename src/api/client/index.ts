@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
+import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import { errCode } from '../../config/error_code'
 import { message } from 'antd'
 
@@ -14,7 +14,7 @@ export class Request {
     // 使用axios.create创建axios实例，配置为基础配置和我们传递进来的配置
     this.instance = axios.create(Object.assign(this.baseConfig, config))
     this.instance.interceptors.request.use(
-        (config: AxiosRequestConfig) => {
+        (config: InternalAxiosRequestConfig) => {
           // 一般会请求拦截里面加token，用于后端的验证
           const token = localStorage.getItem('token') as string
           if(token) {
