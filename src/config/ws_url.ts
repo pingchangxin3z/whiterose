@@ -1,1 +1,1 @@
-export const wsUrl = 'ws://81.68.190.125:9009/chat'
+export const wsUrl = 'ws://whiterose.ones.since88.cn:9009/chat'

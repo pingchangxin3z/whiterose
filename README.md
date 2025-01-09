@@ -7,7 +7,7 @@
 https://since-util.oss-cn-beijing.aliyuncs.com/202211132255.mp4
 ## 快速开始
 
-Demo 地址：[http://whiterose.cf.since88.cn/](http://whiterose.cf.since88.cn/)
+Demo 地址：[http://whiterose.ones.since88.cn/](http://whiterose.ones.since88.cn/)
 
 ![img](https://voidtech.cn/i/2022/11/13/12rpjuj.png)
 

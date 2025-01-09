@@ -143,7 +143,7 @@ export default observer(function ToolBar() {
   )
 
   const share = () => {
-    navigator.clipboard.writeText('http://whiterose.cf.since88.cn');
+    navigator.clipboard.writeText('http://whiterose.ones.since88.cn');
     message.success('网站链接复制成功，快去分享给朋友们吧~')
   }
 
