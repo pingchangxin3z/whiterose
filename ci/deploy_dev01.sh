@@ -12,13 +12,14 @@ function generate_label_array () {
   label_list+=(
     "traefik.http.routers.HttpRouter-${CONTAINER_NAME_PREFIX}.entrypoints=web"
     "traefik.http.routers.HttpRouter-${CONTAINER_NAME_PREFIX}.rule=${EXPOSE_RULE}"
+    "traefik.http.services.${CONTAINER_NAME_PREFIX}.loadbalancer.server.port=80"
   )
 
   if [ "${EXPOSE_HTTPS_ENABLED,,}" == "true" ]; then
     label_list+=(
       "traefik.http.routers.HttpsRouter-${CONTAINER_NAME_PREFIX}.entrypoints=websecure"
       "traefik.http.routers.HttpsRouter-${CONTAINER_NAME_PREFIX}.rule=${EXPOSE_RULE}"
-      "traefik.http.routers.HttpsRouter-${CONTAINER_NAME_PREFIX}.tls.certresolver=LetsEncrypt"
+      "traefik.http.routers.HttpsRouter-${CONTAINER_NAME_PREFIX}.tls.certresolver=letsencrypt"
     )
   fi
 
